@@ -1,0 +1,18 @@
+module.exports = {
+    title: "resource compressing tool",
+    ruleTest_msg: "The filled text does not meet the rules, please enter 'cocos'",
+    options: {
+        enterCocos: "Please Enter cocos ",
+        remoteAddress: "RemoteAddress",
+        selectTest: "Select Options",
+        selectTestOption1: "option （1）",
+        selectTestOption2: "option （2）",
+        objectTest: "Object Options Example",
+        arrayTest: "Array Options Example",
+        complexTestNumber: "Number",
+        complexTestBoolean: "Boolean",
+        complexTestString: "String",
+        compress: "compress resources in project by tools",
+    },
+    description: "compress resources in project by tools",
+};

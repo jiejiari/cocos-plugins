@@ -1,0 +1,40 @@
+{
+	"name": "resource-cleanup",
+	"version": "1.0.2",
+	"package_version": 2,
+	"description": "清理项目未引用资源，不包括代码动态加载和小部分资源类型",
+	"author": "Jaylin",
+	"main": "./main.js",
+	"panels": {
+		"default": {
+			"main": "./panel/index.js",
+			"type": "dockable",
+			"title": "资源清理",
+			"size": {
+				"width": 500,
+				"height": 600,
+				"min-width": 400,
+				"min-height": 300
+			}
+		}
+	},
+	"contributions": {
+		"messages": {
+			"open": {
+				"methods": [
+					"open"
+				]
+			}
+		},
+		"menu": [
+			{
+				"path": "i18n:menu.extension",
+				"label": "资源清理",
+				"message": "open"
+			}
+		]
+	},
+	"dependencies": {
+		"vue": "^2.6.14"
+	}
+}

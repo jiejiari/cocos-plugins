@@ -1,0 +1,26 @@
+{
+    "$schema": "./@types/schema/package/index.json",
+    "package_version": 2,
+    "name": "compress-resource",
+    "version": "1.0.0",
+    "author": "csy",
+    "editor": ">=3.8.7",
+    "scripts": {
+        "preinstall": "node ./scripts/preinstall.js",
+        "build": "tsc"
+    },
+    "title": "i18n:compress-resource.title",
+    "description": "i18n:compress-resource.description",
+    "contributions": {
+        "builder": "./dist/builder.js"
+    },
+    "dependencies": {
+        "fs-extra": "^10.0.0"
+    },
+    "devDependencies": {
+        "@cocos/creator-types": "^3.8.7",
+        "@types/fs-extra": "^5.0.4",
+        "@types/node": "^18.17.1",
+        "typescript": "^5.8.2"
+    }
+}

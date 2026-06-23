@@ -1,0 +1,104 @@
+<div id="view">
+    <div style="padding-bottom: 5px;padding-top: 5px;">
+        <h4>点击下面按钮筛选指定类型资源未引用，注意脚本中有动态加载不能识别！</h4>
+    </div>
+
+    <div style="padding-bottom: 5px;padding-top: 5px;">
+        <div class="flex-1 layout horizontal center">
+            <ui-label slot="label" tooltip="相对项目目录路径,默认全局查找">查找目录</ui-label>
+            <ui-input class="flex-2" style="min-width: 200px" ref="file1" readonly="readonly" disabled="disabled"
+                v-bind:value=mainSearchPath>
+            </ui-input>
+            <ui-button v-on:confirm="onSelectMainDir">选择</ui-button>
+            <ui-button v-on:confirm="onMainPathReset">重置</ui-button>
+        </div>
+
+        <div class="flex-1 layout horizontal center">
+            <ui-label slot="label" tooltip="补充查找目录,即在2个目录下查找未引用资源,没有可不选">补充查找</ui-label>
+            <ui-input class="flex-2" style="min-width: 200px" ref="file2" readonly="readonly" disabled="disabled"
+                v-bind:value=secondSearchPath>
+            </ui-input>
+            <ui-button v-on:confirm="onSelectSecondDir">选择</ui-button>
+            <ui-button v-on:confirm="onSecondPathReset">重置</ui-button>
+        </div>
+
+        <div class="flex-1 layout horizontal center">
+            <ui-label slot="label" tooltip="该目录下资源不做处理,该目录不要和查找目录嵌套">排除目录</ui-label>
+            <ui-input class="flex-2" style="min-width: 200px" ref="file3" readonly="readonly" disabled="disabled"
+                v-bind:value=excludePath>
+            </ui-input>
+            <ui-button v-on:confirm="onSelectExcludeDir">选择</ui-button>
+            <ui-button v-on:confirm="onExcludePathReset">重置</ui-button>
+        </div>
+    </div>
+
+    <div style="margin: 10 10 10 10; padding-bottom: 10px; display:flex;flex-direction: row;">
+        <div style="padding-right: 20px;">
+            <ui-button class="green" tooltip="修改上面目录后都需要手动刷新" v-on:click="init">刷新查找</ui-button>
+        </div>
+        <div>
+            <ui-button class="red" tooltip="谨慎点击" v-on:click="deleteAllBtnClick">全部删除</ui-button>
+        </div>
+        <div style="padding-left: 20px;padding-right: 5px;padding-top: 3px; vertical-align: middle;" v-if=isLoading>
+            <ui-loading></ui-loading>
+        </div>
+        <h3 style="padding-left: 5px;">查询结果{{unUseArray.length}}条！</h3>
+    </div>
+
+    <div class="wrapper">
+        <ui-button v-bind:class='curSelect=="image" ?"blue":""' v-on:click="filterAssetsUnuseByType('image')">image
+        </ui-button>
+        <ui-button v-bind:class='curSelect=="animation-clip" ?"blue":""'
+            v-on:click="filterAssetsUnuseByType('animation-clip')">
+            animation-clip</ui-button>
+        <ui-button v-bind:class='curSelect=="bitmap-font" ?"blue":""'
+            v-on:click="filterAssetsUnuseByType('bitmap-font')">
+            bitmap-font
+        </ui-button>
+        <ui-button v-bind:class='curSelect=="sprite-atlas" ?"blue":""'
+            v-on:click="filterAssetsUnuseByType('sprite-atlas')">
+            sprite-atlas
+        </ui-button>
+        <ui-button v-bind:class='curSelect=="dragonbones" ?"blue":""'
+            v-on:click="filterAssetsUnuseByType('dragonbones')">
+            dragonbones
+        </ui-button>
+        <ui-button v-bind:class='curSelect=="spine-data" ?"blue":""' v-on:click="filterAssetsUnuseByType('spine-data')">
+            spine
+        </ui-button>
+        <ui-button v-bind:class='curSelect=="particle" ?"blue":""' v-on:click="filterAssetsUnuseByType('particle')">
+            particle
+        </ui-button>
+        <ui-button v-bind:class='curSelect=="material" ?"blue":""' v-on:click="filterAssetsUnuseByType('material')">
+            material
+        </ui-button>
+        <ui-button v-bind:class='curSelect=="fbx" ?"blue":""' v-on:click="filterAssetsUnuseByType('fbx')">fbx
+        </ui-button>
+        <ui-button v-bind:class='curSelect=="texture-cube" ?"blue":""'
+            v-on:click="filterAssetsUnuseByType('texture-cube')">
+            texture-cube
+        </ui-button>
+    </div>
+
+    <div style="padding-top: 10px;">
+        <li v-for="(item,index) in unUseArray">
+            <div v-bind:style='index%2?bgStyle1:bgStyle2'>
+                <div style="margin: 10 10 10 10;">
+                    <h4>{{index}}, url:{{item.url}}</h4>
+                    <h4>uuid:{{item.uuid}}</h4>
+                </div>
+                <div class="layout horizontal center" v-bind:style='item.importer=="image"?styleHeigh1:styleHeigh2'>
+                    <ui-image v-if=item.importer=="image" v-bind:value=item.uuid
+                        style="width: 100px;height: 100px;vertical-align: middle;padding-left: 20px;">
+                    </ui-image>
+                    <ui-asset readonly style="vertical-align: middle;width: 100px;" v-bind:droppable=item.type
+                        v-bind:value=item.uuid></ui-asset>
+                    <ui-button class="red" style="height: 60;height: 120;vertical-align: middle;"
+                        v-on:click="onBtnClickDel(index)">
+                        删除
+                    </ui-button>
+                </div>
+            </div>
+        </li>
+    </div>
+</div>
